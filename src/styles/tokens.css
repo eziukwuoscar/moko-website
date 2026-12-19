@@ -1,0 +1,40 @@
+@theme static {
+  --color-*: initial;
+  --color-dark: #141413;
+  --color-light: #faf9f5;
+  --color-gray: #b0aea5;
+  --color-gray-light: #e8e6dc;
+  --color-primary: #ab1521;
+  --color-secondary: #334e68;
+
+  --font-display: 'Space Grotesk', 'Space Fallback', Arial, sans-serif;
+  --font-sans: 'IBM Plex Sans', Arial, sans-serif;
+  --text-headline: clamp(2rem, 12.35cqi, 5.5rem);
+  --text-headline--line-height: 1.04;
+  --text-headline--letter-spacing: -0.055em;
+  --text-support: clamp(1.125rem, 1.6vw, 1.25rem);
+  --text-support--line-height: 1.5;
+
+  --spacing: 0.25rem;
+  --spacing-gutter: max(1.25rem, 5vw);
+  --spacing-intro: clamp(3rem, 12svh, 9rem);
+  --spacing-header-desktop: 5.75rem;
+  --radius-control: 0.625rem;
+  --radius-preview: clamp(0.875rem, 1.5vw, 1.5rem);
+  --shadow-control: inset 0 1px 0 var(--color-light-gleam), 0 2px 4px var(--color-shade);
+  --shadow-header: 0 1px 0 var(--color-shade);
+  --shadow-preview: 0 4px 10px -4px var(--color-shadow), 0 28px 56px -24px var(--color-shadow);
+  --background-image-preview: radial-gradient(
+    ellipse at 20% 0%,
+    var(--color-secondary),
+    var(--color-preview-depth) 100%
+  );
+  --default-transition-duration: 160ms;
+}
+
+:root {
+  --color-light-gleam: color-mix(in srgb, var(--color-light) 20%, transparent);
+  --color-shade: color-mix(in srgb, var(--color-dark) 5%, transparent);
+  --color-shadow: color-mix(in srgb, var(--color-secondary) 32%, transparent);
+  --color-preview-depth: color-mix(in srgb, var(--color-secondary) 35%, var(--color-dark));
+}

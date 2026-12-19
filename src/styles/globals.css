@@ -1,0 +1,57 @@
+@import 'tailwindcss' source('../');
+@import './tokens.css';
+
+@layer components {
+  .demo-action {
+    @apply inline-flex items-center justify-center gap-2 rounded-control bg-primary font-medium text-light shadow-control transition-[filter,scale] hover:brightness-90 motion-safe:active:scale-[0.98];
+  }
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/space-grotesk.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Fallback';
+  src: local('Arial Bold');
+  size-adjust: 106%;
+  ascent-override: 93%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('../assets/fonts/ibm-plex-sans.woff2') format('woff2');
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    @apply scroll-pt-22 md:scroll-pt-26;
+  }
+  body {
+    @apply bg-light font-sans text-dark antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --default-transition-duration: 0ms;
+    }
+  }
+}
