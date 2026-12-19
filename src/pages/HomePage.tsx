@@ -1,3 +1,4 @@
+import { Companies } from '../components/sections/Companies/Companies'
 import { Hero } from '../components/sections/Hero/Hero'
 import { Header } from '../components/layout/Header'
 
@@ -13,6 +14,7 @@ export function HomePage() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
+        <Companies />
       </main>
     </>
   )
