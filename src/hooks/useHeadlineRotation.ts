@@ -4,7 +4,7 @@ import { messageTransition } from '../animations/hero'
 
 const { intervalMs, distance, halfDuration } = messageTransition
 
-export function useHeadlineRotation(count: number, reducedMotion: boolean) {
+export function useHeadlineRotation(count: number, reducedMotion: boolean, paused: boolean) {
   const ref = useRef<HTMLDivElement>(null)
   const visible = useInView(ref)
   const [index, setIndex] = useState(0)
@@ -14,7 +14,7 @@ export function useHeadlineRotation(count: number, reducedMotion: boolean) {
   const opacity = useTransform(y, [-distance, 0, distance], [0, 1, 0])
 
   useEffect(() => {
-    if (reducedMotion || !visible) return
+    if (reducedMotion || paused || !visible) return
 
     let timer: number
     function advance() {
@@ -45,7 +45,7 @@ export function useHeadlineRotation(count: number, reducedMotion: boolean) {
       stop()
       document.removeEventListener('visibilitychange', updatePlayback)
     }
-  }, [reducedMotion, visible, count, y])
+  }, [reducedMotion, paused, visible, count, y])
 
   return { ref, index: reducedMotion ? 0 : index, style: { y, opacity } }
 }

@@ -20,7 +20,6 @@ export const messageTransition = {
 const entrance = {
   heading: { delay: 0, duration: 0.4 },
   action: { delay: 0.2, duration: 0.4 },
-  preview: { delay: 0.3, duration: 0.7 },
 }
 
 export function heroEntrance(reduced: boolean) {

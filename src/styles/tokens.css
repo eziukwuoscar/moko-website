@@ -7,24 +7,34 @@
   --color-gray: #b0aea5;
   --color-gray-light: #e8e6dc;
   --color-primary: #ab1521;
+  --color-header-divider: #a83a43;
   --color-secondary: #334e68;
 
   --font-display: 'Space Grotesk', 'Space Fallback', Arial, sans-serif;
   --font-sans: 'IBM Plex Sans', Arial, sans-serif;
-  --text-headline: clamp(2rem, 12.35cqi, 5.5rem);
+  --text-headline: clamp(min(2rem, 15vw), 9.9vw, 6.5rem);
   --text-headline--line-height: 1.04;
   --text-headline--letter-spacing: -0.055em;
   --text-support: clamp(1.125rem, 1.6vw, 1.25rem);
   --text-support--line-height: 1.5;
 
   --spacing: 0.25rem;
-  --spacing-gutter: max(1.25rem, 5vw);
-  --spacing-intro: clamp(3rem, 12svh, 9rem);
+  --spacing-gutter: clamp(1rem, 4vw, 4rem);
+  --spacing-intro: clamp(2rem, 4vw, 4rem);
+  --spacing-preview-panel: clamp(15rem, 34vw, 30rem);
   --spacing-header-desktop: 5.75rem;
   --radius-control: 0.625rem;
   --radius-preview: clamp(0.875rem, 1.5vw, 1.5rem);
   --shadow-control: inset 0 1px 0 var(--color-light-gleam), 0 2px 4px var(--color-shade);
-  --shadow-header: 0 1px 0 var(--color-shade);
+  --color-hero-start: color-mix(in srgb, var(--color-primary) 78%, var(--color-dark));
+  --background-image-hero: linear-gradient(
+    to bottom,
+    var(--color-hero-start),
+    var(--color-primary) 40%,
+    color-mix(in srgb, var(--color-primary) 92%, var(--color-light))
+      calc(100% - var(--spacing-preview-panel) - var(--spacing-intro) - 4rem),
+    var(--color-light) 98%
+  );
   --shadow-preview: 0 4px 10px -4px var(--color-shadow), 0 28px 56px -24px var(--color-shadow);
   --background-image-preview: radial-gradient(
     ellipse at 20% 0%,

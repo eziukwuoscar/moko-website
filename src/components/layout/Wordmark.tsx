@@ -5,7 +5,7 @@ export function Wordmark() {
     <Link
       to="/"
       aria-label="Moko home"
-      className="inline-flex min-h-11 items-center justify-self-start font-display text-3xl font-bold tracking-[-0.065em] text-primary"
+      className="inline-flex min-h-11 items-center justify-self-start font-display text-3xl font-bold tracking-[-0.065em]"
     >
       Moko
     </Link>

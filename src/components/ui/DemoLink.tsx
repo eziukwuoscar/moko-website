@@ -2,11 +2,11 @@ import { ArrowUpRight } from 'lucide-react'
 
 export function DemoLink({ compact = false }: { compact?: boolean }) {
   const size = compact
-    ? 'min-h-11 px-4 text-sm md:px-5 md:text-base'
-    : 'min-h-13 px-6 text-base'
+    ? 'inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-current px-3 text-sm font-medium transition-colors hover:bg-white/10 md:px-5 md:text-base'
+    : 'demo-action min-h-13 px-6 text-base'
 
   return (
-    <a href="/book-demo" className={`group demo-action ${size}`}>
+    <a href="/book-demo" className={`group ${size}`}>
       Book a demo
       <ArrowUpRight
         aria-hidden="true"

@@ -59,7 +59,7 @@ export function HeroLeadForm({ service }: { service?: DemoRequestService }) {
         {service?.scheduleMeeting && (
           <button
             type="button"
-            className="min-h-11 font-medium text-primary underline underline-offset-4"
+            className="min-h-11 font-medium text-light underline underline-offset-4"
             onClick={() => service.scheduleMeeting?.(email.trim())}
           >
             {copy.schedule}
@@ -94,12 +94,12 @@ export function HeroLeadForm({ service }: { service?: DemoRequestService }) {
             setEmail(event.target.value)
             setState('idle')
           }}
-          className="h-13 min-w-0 grow rounded-control border border-secondary/70 bg-light px-5 text-base placeholder:text-secondary aria-invalid:border-primary"
+          className="h-13 min-w-0 grow rounded-control border border-light bg-light px-5 text-base text-dark placeholder:text-secondary aria-invalid:ring-2 aria-invalid:ring-dark"
         />
         <button
           type="submit"
           disabled={sending}
-          className="group demo-action h-13 min-w-40 shrink-0 px-6 disabled:cursor-wait"
+          className="group demo-action min-h-13 min-w-0 shrink-0 border border-light/50 bg-dark px-4 sm:min-w-40 sm:px-6 disabled:cursor-wait"
         >
           {sending ? copy.sending : copy.submit}
           <ArrowRight
@@ -113,7 +113,7 @@ export function HeroLeadForm({ service }: { service?: DemoRequestService }) {
         id={`${id}-feedback`}
         role="status"
         aria-atomic="true"
-        className={`mt-3 min-h-10 text-sm text-balance sm:min-h-5 ${feedback ? 'text-primary' : 'text-secondary'}`}
+        className="mt-3 min-h-10 text-sm text-balance text-light sm:min-h-5"
       >
         {sending ? copy.sending : (feedback ?? service?.privacyNotice ?? copy.unavailable)}
       </p>
