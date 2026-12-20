@@ -1,5 +1,5 @@
-import { Pause, Play } from 'lucide-react'
 import { useState } from 'react'
+import { useReducedMotion } from '../../../animations/hero'
 import { Container } from '../../ui/Container'
 import { groupCompanies, type Company } from './groupCompanies'
 import { companies } from './companies.config'
@@ -12,15 +12,15 @@ type LogoGroupProps = {
 }
 
 function LogoGroup({ heading, logos, onFailure }: LogoGroupProps) {
-  const [paused, setPaused] = useState(false)
+  const reduced = useReducedMotion()
   if (!logos.length) return null
 
-  const moving = logos.length > 1
+  const moving = logos.length > 1 && !reduced
   const personal = logos.every(
     (logo) => logo.relationship === 'developer_employer' && logo.personalCapacity,
   )
   const items = logos.map(({ name, asset, paddedArtwork }) => (
-    <li key={name} className="grid h-28 w-52 shrink-0 place-items-center lg:w-64">
+    <li key={name} className="grid h-28 w-52 max-w-full shrink-0 place-items-center lg:w-64">
       <img
         src={asset}
         alt={name}
@@ -29,7 +29,6 @@ function LogoGroup({ heading, logos, onFailure }: LogoGroupProps) {
       />
     </li>
   ))
-  const Icon = paused ? Play : Pause
 
   return (
     <div>
@@ -41,7 +40,12 @@ function LogoGroup({ heading, logos, onFailure }: LogoGroupProps) {
           Developers participated in a personal capacity.
         </p>
       )}
-      <div className={moving ? styles.window : undefined} data-paused={paused || undefined}>
+      <div
+        className={moving ? styles.window : undefined}
+        role="group"
+        aria-label={heading}
+        tabIndex={moving ? 0 : undefined}
+      >
         <div className={styles.track}>
           <ul className={styles.group} role="list">
             {items}
@@ -53,17 +57,6 @@ function LogoGroup({ heading, logos, onFailure }: LogoGroupProps) {
           )}
         </div>
       </div>
-      {moving && (
-        <button
-          type="button"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gray/60 px-4 text-sm font-medium hover:bg-white/10 focus-visible:outline-white motion-reduce:hidden"
-          onClick={() => setPaused(!paused)}
-        >
-          <Icon size={14} aria-hidden="true" />
-          {paused ? 'Resume' : 'Pause'} animation
-          <span className="sr-only"> — {heading}</span>
-        </button>
-      )}
     </div>
   )
 }

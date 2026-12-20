@@ -29,8 +29,13 @@
     min-width: 100cqi;
   }
 
+  .window:focus-visible {
+    outline-color: var(--color-white);
+    mask-image: none;
+  }
+
   .window:hover .track,
-  .window[data-paused] .track {
+  .window:focus .track {
     animation-play-state: paused;
   }
 }
