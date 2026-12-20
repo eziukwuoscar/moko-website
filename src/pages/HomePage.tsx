@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Header } from '../components/layout/Header'
 import { Companies } from '../components/sections/Companies/Companies'
+import { FAQ } from '../components/sections/FAQ/FAQ'
 import { Hero } from '../components/sections/Hero/Hero'
 import { HowItWorks } from '../components/sections/HowItWorks/HowItWorks'
 
@@ -24,6 +25,7 @@ export function HomePage() {
         <Hero />
         <Companies />
         <HowItWorks />
+        <FAQ />
       </main>
     </>
   )
